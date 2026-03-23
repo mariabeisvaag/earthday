@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tech Timeline – Earth Day</title>
+
+  <style>
+    :root{
+      --bg1:#f0f9ff;
+      --bg2:#ffffff;
+      --bg3:#ecfdf5;
+      --card:#ffffff;
+      --muted:#64748b;
+      --text:#0f172a;
+      --border:#e2e8f0;
+      --emerald:#10b981;
+      --emerald-100:#d1fae5;
+      --rose:#fb7185;
+      --rose-100:#ffe4e6;
+      --shadow:0 10px 30px rgba(15,23,42,.08);
+      --radius:18px;
+      --axis:#cbd5e1;
+      --accent:#38bdf8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: linear-gradient(to bottom, var(--bg1), var(--bg2), var(--bg3));
+    }
+    .wrap{max-width:1240px;margin:0 auto;padding:16px}
+    header{
+      display:flex; gap:14px; align-items:flex-end; justify-content:space-between;
+      flex-wrap:wrap; padding:6px 2px 10px 2px;
+    }
+    .title{display:flex; gap:10px; align-items:center;}
+    .spark{font-size:22px}
+    h1{margin:0;font-size:28px;letter-spacing:-0.4px}
+    .sub{margin:6px 0 0 0;color:var(--muted);font-size:14px}
+    .badges{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .badge{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
+      color:#0f172a;
+      font-weight:900;
+    }
+    .badge.soft{background:#f1f5f9}
+    .controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+    button{
+      border:1px solid var(--border);
+      background:#fff;
+      color:#0f172a;
+      border-radius:999px;
+      padding:8px 12px;
+      font-weight:950;
+      cursor:pointer;
+    }
+    button.primary{background:#0f172a;color:#fff;border-color:#0f172a;}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .pill{
+      border-radius:999px;
+      padding:8px 12px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-weight:950;
+      cursor:pointer;
+    }
+    .pill.active{background:#0f172a;color:#fff;border-color:#0f172a}
+    .nav{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 12px}
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .cardHead{padding:14px 14px 10px 14px;border-bottom:1px solid var(--border);}
+    .cardTitle{margin:0;font-size:16px}
+    .muted{color:var(--muted);font-size:12px}
+    .mono{font-variant-numeric: tabular-nums;}
+    .content{padding:14px}
+
+    .rowBetween{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px}
+    .progress{height:10px;background:#eef2ff;border-radius:999px;overflow:hidden;margin-top:10px;border:1px solid #e5e7eb;}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#10b981)}
+
+    .event{
+      display:flex; gap:10px; align-items:center;
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:16px;
+      padding:10px;
+      box-shadow:0 6px 16px rgba(15,23,42,.06);
+      cursor:grab;
+      user-select:none;
+    }
+    .event:active{cursor:grabbing}
+    .event.small{padding:8px;border-radius:14px;box-shadow:none}
+    .icon{font-size:22px; width:26px; text-align:center}
+    .etitle{font-weight:950;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ehint{font-size:11px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+    .timelineWrap{
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:#f8fafc;
+      padding:12px;
+    }
+    .timelineInner{position:relative;padding:10px 8px 6px 8px;}
+    .axis{
+      position:absolute;
+      left:10px; right:10px;
+      top:74px;
+      height:6px;
+      border-radius:999px;
+      background:linear-gradient(90deg, var(--axis), #e2e8f0);
+    }
+    .markers{position:relative;display:flex;gap:10px;align-items:flex-start;}
+    .marker{flex:1 1 0;min-width: 92px;max-width: 180px;}
+    .markerLabel{
+      text-align:center;font-weight:950;font-size:12px;color:var(--text);
+      margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .dot{
+      width:16px;height:16px;border-radius:999px;background:#fff;border:3px solid var(--accent);
+      margin:0 auto;position:relative;top:48px;z-index:2;
+    }
+    .dropZone{
+      margin-top:56px;background:#fff;border:2px dashed #dbeafe;border-radius:14px;
+      padding:8px 8px;text-align:center;font-size:11px;color:var(--muted);min-height:40px;
+    }
+    .dropZone.hover{border-color: var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.18);}
+    .slotCard{margin-top:8px;display:flex;flex-direction:column;gap:8px;}
+
+    .pool{
+      border:2px dashed #dbeafe;border-radius:16px;background:#f8fafc;padding:10px;min-height: 120px;
+    }
+    .poolGrid{
+      display:grid;grid-template-columns: repeat(4, minmax(0,1fr));gap:10px;
+    }
+    @media (max-width: 1100px){ .poolGrid{grid-template-columns: repeat(3, minmax(0,1fr));} }
+    @media (max-width: 780px){ .poolGrid{grid-template-columns: repeat(2, minmax(0,1fr));} .marker{min-width:84px} }
+
+    input, textarea{
+      width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:14px;
+      font-size:14px;outline:none;font-family:inherit;
+    }
+    textarea{min-height:70px;resize:vertical}
+    input:focus, textarea:focus{border-color:#93c5fd; box-shadow:0 0 0 3px rgba(147,197,253,.35)}
+    .btnRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+    .tag{margin-left:auto;font-size:12px;font-weight:950;}
+    .ok{background:var(--emerald-100);border-color:#a7f3d0}
+    .bad{background:var(--rose-100);border-color:#fecdd3}
+    .okTxt{color:#047857}
+    .badTxt{color:#be123c}
+
+    .footerTip{
+      margin-top:10px;border:1px solid var(--border);
+      background: linear-gradient(90deg, #ecfeff, #ecfdf5);
+      border-radius:16px;padding:12px;color:var(--muted);font-size:13px;
+    }
+
+    .toast{
+      position:fixed; right:16px; bottom:16px;
+      background:#0f172a; color:#fff;
+      padding:10px 12px;border-radius:14px;box-shadow:var(--shadow);
+      font-size:13px;opacity:0; transform:translateY(10px);
+      transition:.22s ease;pointer-events:none;
+    }
+    .toast.show{opacity:1; transform:translateY(0)}
+
+    table{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:14px;}
+    td{background:#fff;border:1px solid var(--border);padding:10px 12px;}
+    td:first-child{border-radius:14px 0 0 14px}
+    td:last-child{border-radius:0 14px 14px 0}
+    .rank{width:42px;text-align:center;font-weight:950;}
+
+    .howtoList{margin:8px 0 0 0;padding-left:18px;color:var(--text);font-size:14px;line-height:1.35;}
+    .howtoList li{margin:6px 0}
+    .miniTabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0 0}
+
+    .ideasList{margin-top:12px;border:1px solid var(--border);border-radius:16px;background:#fff;padding:12px;}
+    .ideaItem{border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:#fff;margin-top:10px;}
+    .ideaTop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .ideaTeam{font-weight:950}
+    .ideaMeta{font-size:12px;color:var(--muted)}
+    .ideaTitle{margin-top:6px;font-weight:950}
+    .ideaWhy{margin-top:4px;color:var(--muted);font-size:13px;line-height:1.35}
+
+    /* music controls */
+    .musicWrap{
+      display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:999px;
+      padding:6px 10px;
+    }
+    .musicLabel{font-size:12px;color:var(--muted);font-weight:900}
+    .vol{width:120px}
+    .timerLine{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="title">
+          <div class="spark">✨</div>
+          <h1>Tech Timeline</h1>
+        </div>
+        <div class="sub">
+          Two packages: <b>Communication (decades)</b> and <b>Gaming &amp; creativity (years)</b>. Same 8 cards per package; only the pile order is shuffled.
+        </div>
+
+        <div class="badges">
+          <span class="badge soft" id="badgePack">Pack: —</span>
+          <span class="badge soft" id="badgeMode">Mode: —</span>
+          <span class="badge" id="badgeRound">Round 1/2</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btnFullscreen" title="Fullscreen (or press F11 in Edge)">🖥️ Fullscreen</button>
+        <button id="btnHints">Show hints</button>
+
+        <div class="musicWrap" title="Background music (offline)">
+          <span class="musicLabel">🎵 Music</span>
+          <button id="btnMusic">Off</button>
+          <input class="vol" id="musicVol" type="range" min="0" max="100" value="25" />
+        </div>
+      </div>
+    </header>
+
+    <div class="nav">
+      <button class="pill active" id="navSpill">Game</button>
+      <button class="pill" id="navBoard">Leaderboard</button>
+      <button class="pill" id="navFuture">Future ideas 🚀</button>
+      <button class="pill" id="navSetup">Packages</button>
+    </div>
+
+    <!-- ===== Game ===== -->
+    <div id="viewSpill">
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="cardHead">
+          <h3 class="cardTitle">How to play (30 seconds)</h3>
+          <div class="muted">Work together as a team — guessing is allowed!</div>
+        </div>
+        <div class="content">
+          <ol class="howtoList">
+            <li><b>Package 1: Communication</b> uses <b>decades</b> (e.g., 1980s).</li>
+            <li><b>Package 2: Gaming &amp; creativity</b> uses <b>exact years</b> (e.g., 2007).</li>
+            <li>Press <b>Start</b> to begin the timer.</li>
+            <li>Drag each card from the pile <b>up</b> to the correct point on the timeline.</li>
+            <li>Each timeline point can hold <b>one</b> card. Dropping a new card replaces the old one.</li>
+            <li>When all cards are placed, press <b>Check score</b>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardHead">
+          <h3 class="cardTitle">Timeline</h3>
+          <div class="muted">8 cards → 8 points. One card per point.</div>
+        </div>
+        <div class="content">
+          <div class="timelineWrap">
+            <div class="timelineInner">
+              <div class="axis"></div>
+              <div class="markers" id="timeline"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="cardHead">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <h3 class="cardTitle">Card pile</h3>
+
+            <!-- ✅ FIXED: only time used -->
+            <div class="timerLine">
+              <div class="muted mono" id="timerElapsed">⏳ Time used: 0:00</div>
+            </div>
+          </div>
+
+          <div class="rowBetween">
+            <div class="muted" id="placedInfo">Placed: 0/0</div>
+            <div class="muted" id="packInfo">—</div>
+          </div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+        </div>
+
+        <div class="content">
+          <div class="pool" id="pool" aria-label="Card pile (drop here to return a card)">
+            <div class="poolGrid" id="poolGrid"></div>
+            <div class="muted" id="poolEmpty" style="display:none;text-align:center;padding:18px 0;">All cards placed! 🎉</div>
+          </div>
+
+          <div class="card" style="margin-top:14px; box-shadow:none">
+            <div class="cardHead">
+              <h3 class="cardTitle">🚀 Future idea (optional)</h3>
+              <div class="muted">Add as many ideas as you want — they will appear under the “Future ideas” tab.</div>
+            </div>
+            <div class="content">
+              <div style="display:grid;gap:8px">
+                <input id="futureTeam" placeholder="Team name (e.g. ‘Supercoders’)" />
+                <input id="futureTitle" placeholder="Idea name (e.g. ‘Smart recycling robot’)" />
+                <textarea id="futureWhy" placeholder="Why is this good for people or the planet?"></textarea>
+              </div>
+              <div class="btnRow">
+                <button class="primary" id="btnAddFuture">➕ Add future idea</button>
+              </div>
+              <div class="muted" style="margin-top:8px">Tip: Enter team name once, then add multiple ideas.</div>
+            </div>
+          </div>
+
+          <div class="btnRow">
+            <button class="primary" id="btnStart">▶ Start</button>
+            <button id="btnFinish" disabled>🏆 Check score</button>
+            <button id="btnReset">↩ Reset</button>
+            <button id="btnNewRound">↻ New round (same pack)</button>
+            <button id="btnPrevPack">← Previous pack</button>
+            <button id="btnNextPack">Next pack →</button>
+          </div>
+
+          <div id="resultBox" style="display:none;margin-top:12px;border:1px solid var(--border);border-radius:16px;padding:12px;background:#fff">
+            <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
+              <div style="background:var(--emerald-100);color:#047857;border-radius:14px;padding:10px">🏆</div>
+              <div style="flex:1;min-width:260px">
+                <div style="font-weight:950">Result</div>
+                <div class="muted" id="resultLine"></div>
+
+                <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px">
+                  <div style="border:1px solid var(--border);border-radius:14px;padding:10px">
+                    <div class="muted">Team name (saved to this package’s leaderboard)</div>
+                    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                      <input id="teamName" placeholder="e.g. ‘Supercoders’" style="flex:1;min-width:180px" />
+                      <button class="primary" id="btnAddScore">Add</button>
+                    </div>
+                    <div class="muted" style="margin-top:8px" id="whichBoardLine"></div>
+                    <div class="muted" style="margin-top:6px">Tip: This also auto-fills your team name into “Future idea”.</div>
+                  </div>
+                </div>
+
+                <div class="footerTip">
+                  Package 1 uses decades; Package 2 uses exact years.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Leaderboard (Scores only) ===== -->
+    <div id="viewBoard" style="display:none">
+      <div class="card">
+        <div class="cardHead">
+          <h3 class="cardTitle">🏅 Leaderboard (Top 10 per package)</h3>
+          <div class="muted">Saved on this PC (in the browser). Choose a package tab below.</div>
+          <div class="miniTabs">
+            <button class="pill active" id="tabComm">Communication</button>
+            <button class="pill" id="tabGame">Gaming &amp; creativity</button>
+          </div>
+        </div>
+        <div class="content">
+          <div class="muted" id="boardTitleLine" style="margin-bottom:10px;font-weight:900"></div>
+          <div id="boardEmpty" class="muted">No results yet for this package. Play a round and add your team name!</div>
+          <div id="boardTableWrap" style="display:none">
+            <table id="boardTable"></table>
+          </div>
+          <div class="btnRow" style="margin-top:12px">
+            <button id="btnClearBoard">Clear this package’s leaderboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Future Ideas ===== -->
+    <div id="viewFuture" style="display:none">
+      <div class="card">
+        <div class="cardHead">
+          <h3 class="cardTitle">🚀 Future ideas</h3>
+          <div class="muted">All submitted future ideas (from any team).</div>
+        </div>
+        <div class="content">
+          <div class="ideasList">
+            <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+              <div style="font-weight:950">Submitted future ideas</div>
+              <div class="muted" id="futureCount">0 total</div>
+            </div>
+            <div id="futureIdeasEmpty" class="muted" style="margin-top:10px">No future ideas yet. Add one from the Game tab.</div>
+            <div id="futureIdeasList"></div>
+            <div class="btnRow" style="margin-top:12px">
+              <button id="btnClearFuture">Clear future ideas</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Packages ===== -->
+    <div id="viewSetup" style="display:none">
+      <div class="card">
+        <div class="cardHead">
+          <h3 class="cardTitle">Packages</h3>
+          <div class="muted">Choose which package to play. Default order: Communication → Gaming &amp; creativity.</div>
+        </div>
+        <div class="content" id="setupCards" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const SCORE_STORE = "tech_timeline_scores_by_pack_v6";
+  const FUTURE_STORE = "tech_timeline_future_ideas_v4";
+
+  const PACKS = {
+    communication: {
+      key:"communication",
+      label:"Communication",
+      description:"From telegraph to the internet and AI.",
+      mode:"easy",
+      bank:[
+        { id:"telegraph", title:"Telegraph", year:1844, icon:"📨", hint:"Messages sent through wires before phones." },
+        { id:"telephone", title:"Telephone", year:1876, icon:"☎️", hint:"You could talk instead of writing." },
+        { id:"radio", title:"Radio", year:1901, icon:"📻", hint:"Sound sent through the air." },
+        { id:"tv", title:"TV", year:1927, icon:"📺", hint:"Pictures and sound at home." },
+        { id:"email", title:"Email", year:1971, icon:"✉️", hint:"Digital letters." },
+        { id:"internet", title:"Internet", year:1983, icon:"🌐", hint:"A network of networks." },
+        { id:"smartphone", title:"Smartphone", year:2007, icon:"📱", hint:"The internet in your pocket." },
+        { id:"ai_assist", title:"AI assistant", year:2023, icon:"🤖", hint:"Helps with text and ideas." }
+      ]
+    },
+    gaming: {
+      key:"gaming",
+      label:"Gaming & creativity",
+      description:"Kids recognize: PlayStation, Fortnite, TikTok + more.",
+      mode:"hard",
+      bank:[
+        { id:"playstation", title:"PlayStation", year:1994, icon:"🎮", hint:"One of the most famous game consoles!" },
+        { id:"xbox", title:"Xbox", year:2001, icon:"🟩", hint:"Microsoft’s game console." },
+        { id:"youtube", title:"YouTube", year:2005, icon:"▶️", hint:"Videos for everyone — gaming, music, and more." },
+        { id:"roblox", title:"Roblox", year:2006, icon:"🧩", hint:"Play games + create your own." },
+        { id:"iphone", title:"iPhone", year:2007, icon:"📱", hint:"Apps + mobile games became super popular." },
+        { id:"minecraft", title:"Minecraft", year:2011, icon:"🧱", hint:"Build and create — creativity!" },
+        { id:"tiktok", title:"TikTok", year:2016, icon:"🎵", hint:"Short videos, trends and music." },
+        { id:"fortnite", title:"Fortnite", year:2017, icon:"🏝️", hint:"Battle Royale — many play together online." }
+      ]
+    }
+  };
+
+  const state = {
+    view: "spill",
+    showHints: false,
+    mode: "easy",
+    queue: ["communication","gaming"],
+    queueIndex: 0,
+    events: [],
+    pool: [],
+    placements: {},
+    started: false,
+    finished: false,
+
+    elapsedSeconds: 0,
+    elapsedTimer: null,
+
+    scores: { communication: [], gaming: [] },
+    boardPackKey: "communication",
+
+    futureIdeas: [],
+
+    // music
+    musicOn: false,
+    musicGain: null,
+    musicCtx: null,
+    musicStep: 0,
+    musicLoopTimer: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const toastEl = $("toast");
+
+  const showToast = (msg) => {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    setTimeout(() => toastEl.classList.remove("show"), 1400);
+  };
+
+  const shuffle = (arr) => {
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  };
+
+  const toDecade = (y) => Math.floor(y/10)*10;
+  const slotKey = (ev) => state.mode==="easy" ? toDecade(ev.year) : ev.year;
+  const slotLabel = (v) => state.mode==="easy" ? `${v}s` : String(v);
+  const correctSlot = (ev) => slotKey(ev);
+
+  const formatTime = (s) => {
+    const m = Math.floor(s/60);
+    const ss = String(s%60).padStart(2,"0");
+    return `${m}:${ss}`;
+  };
+
+  // ✅ FIXED escapeHtml (safe for team names etc.)
+  const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+
+  function currentPack(){
+    const key = state.queue[state.queueIndex] || "communication";
+    return PACKS[key] || PACKS.communication;
+  }
+
+  function setModeFromPack(pack){
+    state.mode = pack.mode;
+    $("badgeMode").textContent = pack.mode==="easy" ? "Mode: Decades" : "Mode: Years";
+  }
+
+  function syncPackButtons(){
+    $("btnPrevPack").disabled = (state.queueIndex <= 0);
+    $("btnNextPack").disabled = (state.queueIndex >= state.queue.length-1);
+  }
+
+  // -------------------- TIMER (only elapsed) --------------------
+  function stopElapsed(){
+    if(state.elapsedTimer){ clearInterval(state.elapsedTimer); state.elapsedTimer = null; }
+  }
+  function resetElapsed(){
+    stopElapsed();
+    state.elapsedSeconds = 0;
+    $("timerElapsed").textContent = `⏳ Time used: ${formatTime(state.elapsedSeconds)}`;
+  }
+  function startElapsed(){
+    stopElapsed();
+    state.elapsedTimer = setInterval(() => {
+      state.elapsedSeconds += 1;
+      $("timerElapsed").textContent = `⏳ Time used: ${formatTime(state.elapsedSeconds)}`;
+    }, 1000);
+  }
+
+  // -------------------- GAME --------------------
+  function updateProgress(){
+    const placed = Object.keys(state.placements).length;
+    const total = state.events.length;
+    $("placedInfo").textContent = `Placed: ${placed}/${total}`;
+    const pct = Math.round((placed/Math.max(1,total))*100);
+    $("bar").style.width = pct+"%";
+    $("poolEmpty").style.display = state.pool.length===0 ? "" : "none";
+    $("btnFinish").disabled = !(state.started && state.pool.length===0 && !state.finished);
+  }
+
+  function makeSlotsFromEvents(){
+    const slots = state.events.map(ev => correctSlot(ev));
+    return slots.slice().sort((a,b)=>a-b);
+  }
+
+  function startRoundForPack(){
+    const pack = currentPack();
+    setModeFromPack(pack);
+
+    resetElapsed();
+
+    state.events = pack.bank.slice(0, 8);
+    state.pool   = shuffle(state.events.map(e => e.id));
+    state.placements = {};
+    state.started = false;
+    state.finished = false;
+
+    $("resultBox").style.display = "none";
+    $("btnFinish").disabled = true;
+
+    $("badgePack").textContent = `Pack: ${pack.label}`;
+    $("packInfo").textContent = pack.description;
+    $("badgeRound").textContent = `Round ${state.queueIndex+1}/${state.queue.length}`;
+    $("whichBoardLine").textContent = `This score will be saved under: ${pack.label}`;
+
+    syncPackButtons();
+    renderPool();
+    renderTimeline();
+    updateProgress();
+  }
+
+  function renderPool(){
+    const grid = $("poolGrid");
+    grid.innerHTML = "";
+
+    state.pool.forEach(id => {
+      const ev = state.events.find(e=>e.id===id);
+      if(!ev) return;
+
+      const div = document.createElement("div");
+      div.className = "event";
+      div.draggable = true;
+      div.dataset.id = id;
+      div.title = state.showHints ? ev.hint : "Drag me!";
+
+      div.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", id);
+        e.dataTransfer.effectAllowed = "move";
+      });
+
+      div.innerHTML = `
+        <div class="icon">${ev.icon}</div>
+        <div style="min-width:0">
+          <div class="etitle">${escapeHtml(ev.title)}</div>
+          <div class="ehint">${state.showHints ? escapeHtml(ev.hint) : "Drag to the correct point"}</div>
+        </div>
+      `;
+      grid.appendChild(div);
+    });
+
+    updateProgress();
+  }
+
+  function cardInSlot(slotValue){
+    for(const [id, s] of Object.entries(state.placements)){
+      if(Number(s) === Number(slotValue)) return id;
+    }
+    return null;
+  }
+
+  function placeCardIntoSlot(cardId, slotValue){
+    if(state.placements[cardId] !== undefined){
+      delete state.placements[cardId];
+    }
+    const occupied = cardInSlot(slotValue);
+    if(occupied && occupied !== cardId){
+      delete state.placements[occupied];
+      if(!state.pool.includes(occupied)) state.pool.push(occupied);
+    }
+    state.placements[cardId] = slotValue;
+    state.pool = state.pool.filter(x => x !== cardId);
+  }
+
+  function renderTimeline(){
+    const tl = $("timeline");
+    tl.innerHTML = "";
+
+    const slots = makeSlotsFromEvents();
+
+    slots.forEach(slot => {
+      const marker = document.createElement("div");
+      marker.className = "marker";
+
+      const label = document.createElement("div");
+      label.className = "markerLabel";
+      label.textContent = slotLabel(slot);
+
+      const dot = document.createElement("div");
+      dot.className = "dot";
+
+      const dropZone = document.createElement("div");
+      dropZone.className = "dropZone";
+
+      const currentId = cardInSlot(slot);
+      dropZone.textContent = currentId ? "Filled ✅" : "Drop card here…";
+
+      dropZone.addEventListener("dragover", (e)=> {
+        e.preventDefault();
+        dropZone.classList.add("hover");
+      });
+      dropZone.addEventListener("dragleave", ()=> dropZone.classList.remove("hover"));
+      dropZone.addEventListener("drop", (e)=>{
+        e.preventDefault();
+        dropZone.classList.remove("hover");
+        const id = e.dataTransfer.getData("text/plain");
+        if(!id) return;
+
+        placeCardIntoSlot(id, slot);
+        renderPool();
+        renderTimeline();
+      });
+
+      const slotCard = document.createElement("div");
+      slotCard.className = "slotCard";
+
+      if(currentId){
+        const ev = state.events.find(e=>e.id===currentId);
+        const isOk = state.finished && Number(slot) === Number(correctSlot(ev));
+        const isBad = state.finished && Number(slot) !== Number(correctSlot(ev));
+
+        const div = document.createElement("div");
+        div.className = "event small" + (isOk ? " ok" : isBad ? " bad" : "");
+        div.draggable = true;
+        div.title = state.showHints ? ev.hint : "Drag me!";
+
+        div.addEventListener("dragstart", (e)=>{
+          e.dataTransfer.setData("text/plain", currentId);
+          e.dataTransfer.effectAllowed = "move";
+        });
+
+        div.innerHTML = `
+          <div class="icon">${ev.icon}</div>
+          <div style="min-width:0">
+            <div class="etitle">${escapeHtml(ev.title)}</div>
+            <div class="ehint">${state.mode==="hard" ? "Year: "+ev.year : "(Find the right decade)"}</div>
+          </div>
+          ${state.finished ? `<span class="tag ${isOk ? "okTxt" : "badTxt"}">${isOk ? "Correct" : "Wrong"}</span>` : ""}
+        `;
+        slotCard.appendChild(div);
+      }
+
+      marker.appendChild(label);
+      marker.appendChild(dot);
+      marker.appendChild(dropZone);
+      marker.appendChild(slotCard);
+      tl.appendChild(marker);
+    });
+
+    updateProgress();
+  }
+
+  function scoreNow(){
+    let correct = 0;
+    for(const [id, slot] of Object.entries(state.placements)){
+      const ev = state.events.find(e=>e.id===id);
+      if(!ev) continue;
+      if(Number(slot)===Number(correctSlot(ev))) correct++;
+    }
+    const total = state.events.length;
+    return { correct, total, percent: Math.round((correct/Math.max(1,total))*100) };
+  }
+
+  function finish(){
+    state.finished = true;
+    stopElapsed();
+    renderTimeline();
+    const s = scoreNow();
+    $("resultLine").textContent = `Correct: ${s.correct}/${s.total} (${s.percent}%) • Time used: ${formatTime(state.elapsedSeconds)}`;
+    $("resultBox").style.display = "";
+  }
+
+  // -------------------- SCORES --------------------
+  function loadScores(){
+    try{
+      const raw = localStorage.getItem(SCORE_STORE);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if(parsed && typeof parsed === "object" && !Array.isArray(parsed)){
+        state.scores.communication = Array.isArray(parsed.communication) ? parsed.communication : [];
+        state.scores.gaming = Array.isArray(parsed.gaming) ? parsed.gaming : [];
+      }
+    }catch{}
+  }
+  function saveScores(){
+    try{ localStorage.setItem(SCORE_STORE, JSON.stringify(state.scores)); }catch{}
+  }
+  function addScore(){
+    const name = $("teamName").value.trim();
+    if(!name){ showToast("Enter a team name"); return; }
+
+    if(!$("futureTeam").value.trim()) $("futureTeam").value = name;
+
+    const s = scoreNow();
+    const pack = currentPack();
+    const entry = {
+      id: Date.now()+"_"+Math.random().toString(16).slice(2),
+      team: name,
+      mode: pack.mode==="easy" ? "Decades" : "Years",
+      correct: s.correct,
+      total: s.total,
+      percent: s.percent,
+      seconds: state.elapsedSeconds,
+      createdAt: Date.now()
+    };
+
+    const list = state.scores[pack.key] || [];
+    state.scores[pack.key] = [entry, ...list]
+      .sort((a,b) => (b.correct - a.correct) || (a.seconds - b.seconds))
+      .slice(0, 10);
+
+    saveScores();
+    showToast(`Added to ${pack.label} leaderboard`);
+    $("teamName").value = "";
+  }
+
+  function setBoardTab(packKey){
+    state.boardPackKey = packKey;
+    $("tabComm").classList.toggle("active", packKey==="communication");
+    $("tabGame").classList.toggle("active", packKey==="gaming");
+    renderBoard();
+  }
+
+  function renderBoard(){
+    const empty = $("boardEmpty");
+    const wrap = $("boardTableWrap");
+    const table = $("boardTable");
+    const titleLine = $("boardTitleLine");
+
+    const p = PACKS[state.boardPackKey] || PACKS.communication;
+    titleLine.textContent = `Showing: ${p.label} (Top 10) • Mode: ${p.mode==="easy" ? "Decades" : "Years"}`;
+
+    const rows = state.scores[state.boardPackKey] || [];
+    if(!rows.length){
+      empty.style.display = "";
+      wrap.style.display = "none";
+      return;
+    }
+    empty.style.display = "none";
+    wrap.style.display = "";
+    table.innerHTML = "";
+
+    rows.forEach((r, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="rank">${idx+1}</td>
+        <td><b>${escapeHtml(r.team)}</b><div class="muted">${escapeHtml(r.mode)}</div></td>
+        <td class="mono"><b>${r.correct}/${r.total}</b> <span class="muted">(${r.percent}%)</span></td>
+        <td class="mono">${formatTime(r.seconds)}</td>
+      `;
+      table.appendChild(tr);
+    });
+  }
+
+  function clearBoard(){
+    state.scores[state.boardPackKey] = [];
+    saveScores();
+    renderBoard();
+    showToast("Cleared this package leaderboard");
+  }
+
+  // -------------------- FUTURE IDEAS --------------------
+  function loadFuture(){
+    try{
+      const raw = localStorage.getItem(FUTURE_STORE);
+      const parsed = raw ? JSON.parse(raw) : [];
+      state.futureIdeas = Array.isArray(parsed) ? parsed : [];
+    }catch{
+      state.futureIdeas = [];
+    }
+  }
+  function saveFuture(){
+    try{ localStorage.setItem(FUTURE_STORE, JSON.stringify(state.futureIdeas)); }catch{}
+  }
+
+  function addFutureIdea(){
+    const team = $("futureTeam").value.trim();
+    const title = $("futureTitle").value.trim();
+    const why = $("futureWhy").value.trim();
+    if(!team){ showToast("Add your team name"); return; }
+    if(!title){ showToast("Add an idea name"); return; }
+    if(!why){ showToast("Add a short reason"); return; }
+
+    const entry = { id: Date.now()+"_"+Math.random().toString(16).slice(2), team, title, why, createdAt: Date.now() };
+    state.futureIdeas = [entry, ...state.futureIdeas];
+    saveFuture();
+
+    $("futureTitle").value = "";
+    $("futureWhy").value = "";
+    renderFutureIdeas();
+    showToast("Future idea added!");
+  }
+
+  function clearFutureIdeas(){
+    state.futureIdeas = [];
+    saveFuture();
+    renderFutureIdeas();
+    showToast("Cleared future ideas");
+  }
+
+  function renderFutureIdeas(){
+    const listEl = $("futureIdeasList");
+    const emptyEl = $("futureIdeasEmpty");
+    const countEl = $("futureCount");
+
+    countEl.textContent = `${state.futureIdeas.length} total`;
+    listEl.innerHTML = "";
+
+    if(!state.futureIdeas.length){
+      emptyEl.style.display = "";
+      return;
+    }
+    emptyEl.style.display = "none";
+
+    state.futureIdeas.slice(0, 100).forEach(it => {
+      const div = document.createElement("div");
+      div.className = "ideaItem";
+      div.innerHTML = `
+        <div class="ideaTop">
+          <div class="ideaTeam">👥 ${escapeHtml(it.team)}</div>
+          <div class="ideaMeta">• Future idea</div>
+        </div>
+        <div class="ideaTitle">🚀 ${escapeHtml(it.title)}</div>
+        <div class="ideaWhy">${escapeHtml(it.why)}</div>
+      `;
+      listEl.appendChild(div);
+    });
+  }
+
+  // -------------------- PACKAGES VIEW --------------------
+  function renderPackages(){
+    const wrap = $("setupCards");
+    wrap.innerHTML = "";
+    Object.values(PACKS).forEach(p => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.style.boxShadow = "none";
+      div.innerHTML = `
+        <div class="cardHead">
+          <div style="font-weight:950">${escapeHtml(p.label)}</div>
+          <div class="muted" style="margin-top:6px">${escapeHtml(p.description)}</div>
+          <div class="muted" style="margin-top:10px">Mode: ${p.mode==="easy" ? "Decades" : "Years"} • Cards: ${p.bank.length}</div>
+        </div>
+        <div class="content">
+          <button class="pill">Play this package</button>
+        </div>
+      `;
+      div.querySelector("button").addEventListener("click", () => {
+        state.queue = [p.key];
+        state.queueIndex = 0;
+        startRoundForPack();
+        setView("spill");
+      });
+      wrap.appendChild(div);
+    });
+  }
+
+  // -------------------- MUSIC (offline) --------------------
+  function ensureMusic(){
+    if(state.musicCtx) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return;
+    state.musicCtx = new Ctx();
+    state.musicGain = state.musicCtx.createGain();
+    state.musicGain.gain.value = 0.02;
+    state.musicGain.connect(state.musicCtx.destination);
+  }
+
+  function playTone(freq, durMs, type="sine", gain=0.35){
+    if(!state.musicCtx || !state.musicGain) return;
+    const o = state.musicCtx.createOscillator();
+    const g = state.musicCtx.createGain();
+    o.type = type;
+    o.frequency.value = freq;
+
+    o.connect(g);
+    g.connect(state.musicGain);
+
+    const t = state.musicCtx.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (durMs/1000));
+
+    o.start(t);
+    o.stop(t + (durMs/1000) + 0.02);
+  }
+
+  function startMusicLoop(){
+    ensureMusic();
+    if(!state.musicCtx) { showToast("Music not supported here"); return; }
+    if(state.musicCtx.state === "suspended"){ state.musicCtx.resume(); }
+
+    // ✅ New: calm pentatonic loop (less “beepy”)
+    // C major pentatonic: C D E G A (plus higher C)
+    const melody = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66];
+    const bass   = [130.81, 146.83, 164.81, 196.00]; // lower C D E G
+
+    state.musicStep = 0;
+    if(state.musicLoopTimer) clearInterval(state.musicLoopTimer);
+
+    state.musicLoopTimer = setInterval(() => {
+      const i = state.musicStep;
+      const f = melody[i % melody.length];
+
+      // melody (soft sine)
+      playTone(f, 220, "sine", 0.20);
+
+      // gentle bass pulse every 4 steps (triangle)
+      if(i % 4 === 0){
+        const b = bass[(i/4) % bass.length];
+        playTone(b, 320, "triangle", 0.12);
+      }
+
+      state.musicStep++;
+    }, 260); // slower than before
+  }
+
+  function stopMusicLoop(){
+    if(state.musicLoopTimer) clearInterval(state.musicLoopTimer);
+    state.musicLoopTimer = null;
+  }
+
+  function setMusic(on){
+    state.musicOn = on;
+    $("btnMusic").textContent = on ? "On" : "Off";
+    if(on) startMusicLoop();
+    else stopMusicLoop();
+  }
+
+  function setMusicVolume(v){
+    ensureMusic();
+    const vol = Math.max(0, Math.min(100, v));
+    if(state.musicGain){
+      // safe range: 0..0.06
+      state.musicGain.gain.value = (vol/100) * 0.06;
+    }
+  }
+
+  // -------------------- VIEW NAV --------------------
+  function setView(v){
+    state.view = v;
+    $("viewSpill").style.display = v==="spill" ? "" : "none";
+    $("viewBoard").style.display = v==="board" ? "" : "none";
+    $("viewFuture").style.display = v==="future" ? "" : "none";
+    $("viewSetup").style.display = v==="setup" ? "" : "none";
+
+    $("navSpill").classList.toggle("active", v==="spill");
+    $("navBoard").classList.toggle("active", v==="board");
+    $("navFuture").classList.toggle("active", v==="future");
+    $("navSetup").classList.toggle("active", v==="setup");
+
+    if(v==="board") renderBoard();
+    if(v==="future") renderFutureIdeas();
+    if(v==="setup") renderPackages();
+  }
+
+  function toggleHints(){
+    state.showHints = !state.showHints;
+    $("btnHints").textContent = state.showHints ? "Hide hints" : "Show hints";
+    renderPool();
+    renderTimeline();
+  }
+
+  // pool drop returns card
+  $("pool").addEventListener("dragover", (e)=>e.preventDefault());
+  $("pool").addEventListener("drop", (e)=>{
+    e.preventDefault();
+    const id = e.dataTransfer.getData("text/plain");
+    if(!id) return;
+
+    delete state.placements[id];
+    if(!state.pool.includes(id)) state.pool.push(id);
+
+    renderPool();
+    renderTimeline();
+  });
+
+  // buttons
+  $("btnHints").addEventListener("click", toggleHints);
+
+  $("btnStart").addEventListener("click", ()=>{
+    if(state.started) return;
+    state.started = true;
+    startElapsed();
+    showToast("Start!");
+    updateProgress();
+  });
+
+  $("btnFinish").addEventListener("click", ()=>{
+    if(state.pool.length>0){ showToast("Place all cards first"); return; }
+    if(!state.started){ showToast("Press Start first"); return; }
+    finish();
+  });
+
+  $("btnReset").addEventListener("click", ()=>{
+    startRoundForPack();
+    showToast("Reset");
+  });
+
+  $("btnNewRound").addEventListener("click", ()=>{
+    startRoundForPack();
+    showToast("New round");
+  });
+
+  $("btnPrevPack").addEventListener("click", ()=>{
+    if(state.queueIndex > 0){
+      state.queueIndex--;
+      startRoundForPack();
+      showToast("Previous pack");
+    }
+  });
+
+  $("btnNextPack").addEventListener("click", ()=>{
+    if(state.queueIndex < state.queue.length-1){
+      state.queueIndex++;
+      startRoundForPack();
+      showToast("Next pack");
+    }
+  });
+
+  $("btnAddScore").addEventListener("click", addScore);
+  $("btnClearBoard").addEventListener("click", clearBoard);
+
+  $("btnAddFuture").addEventListener("click", addFutureIdea);
+  $("btnClearFuture").addEventListener("click", clearFutureIdeas);
+
+  $("btnFullscreen").addEventListener("click", async ()=>{
+    try{
+      if(!document.fullscreenElement){
+        await document.documentElement.requestFullscreen();
+      }else{
+        await document.exitFullscreen();
+      }
+    }catch{
+      showToast("Tip: press F11 in Edge");
+    }
+  });
+
+  // nav
+  $("navSpill").addEventListener("click", ()=> setView("spill"));
+  $("navBoard").addEventListener("click", ()=> setView("board"));
+  $("navFuture").addEventListener("click", ()=> setView("future"));
+  $("navSetup").addEventListener("click", ()=> setView("setup"));
+
+  // leaderboard tabs
+  $("tabComm").addEventListener("click", ()=> setBoardTab("communication"));
+  $("tabGame").addEventListener("click", ()=> setBoardTab("gaming"));
+
+  // music controls
+  $("btnMusic").addEventListener("click", ()=>{
+    setMusic(!state.musicOn);
+  });
+  $("musicVol").addEventListener("input", (e)=>{
+    setMusicVolume(Number(e.target.value));
+  });
+
+  // init load
+  loadScores();
+  loadFuture();
+
+  // init UI
+  setView("spill");
+  setBoardTab("communication");
+  syncPackButtons();
+  setMusicVolume(Number($("musicVol").value));
+
+  // start with pack 1
+  startRoundForPack();
+})();
+</script>
+</body>
+</html>
