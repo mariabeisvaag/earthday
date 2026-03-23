@@ -22,23 +22,65 @@
       --radius:18px;
       --axis:#cbd5e1;
       --accent:#38bdf8;
+
+      /* playful extras */
+      --road1:#22c55e;
+      --road2:#3b82f6;
+      --road3:#a855f7;
+      --road4:#f97316;
+      --glow: 0 0 16px rgba(56,189,248,.35);
     }
+
     *{box-sizing:border-box}
+
     body{
       margin:0;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
       color:var(--text);
       background: linear-gradient(to bottom, var(--bg1), var(--bg2), var(--bg3));
+      overflow-x:hidden;
+
+      /* playful cursor */
+      cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ctext y='22' font-size='20'%3E🚀%3C/text%3E%3C/svg%3E"), auto;
     }
+
+    /* Animated background canvas */
+    #bg-canvas{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      pointer-events:none;
+    }
+
+    /* Floating emoji decor */
+    .floaty{
+      position:fixed;
+      top:-12vh;
+      left:0;
+      z-index:-1;
+      pointer-events:none;
+      opacity:.35;
+      filter: drop-shadow(0 8px 10px rgba(15,23,42,.12));
+      animation: floatDown linear infinite;
+      will-change: transform;
+    }
+    @keyframes floatDown{
+      0%{ transform: translateY(-12vh) translateX(0) rotate(0deg); }
+      100%{ transform: translateY(112vh) translateX(60px) rotate(360deg); }
+    }
+
     .wrap{max-width:1240px;margin:0 auto;padding:16px}
+
     header{
       display:flex; gap:14px; align-items:flex-end; justify-content:space-between;
       flex-wrap:wrap; padding:6px 2px 10px 2px;
     }
+
     .title{display:flex; gap:10px; align-items:center;}
     .spark{font-size:22px}
     h1{margin:0;font-size:28px;letter-spacing:-0.4px}
     .sub{margin:6px 0 0 0;color:var(--muted);font-size:14px}
+
     .badges{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
     .badge{
       border:1px solid var(--border);
@@ -50,6 +92,7 @@
       font-weight:900;
     }
     .badge.soft{background:#f1f5f9}
+
     .controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
     button{
       border:1px solid var(--border);
@@ -59,9 +102,13 @@
       padding:8px 12px;
       font-weight:950;
       cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
     }
+    button:hover{ transform: translateY(-1px); box-shadow: 0 10px 18px rgba(15,23,42,.08); }
+    button:active{ transform: translateY(0px) scale(0.98); }
     button.primary{background:#0f172a;color:#fff;border-color:#0f172a;}
     button:disabled{opacity:.55;cursor:not-allowed}
+
     .pill{
       border-radius:999px;
       padding:8px 12px;
@@ -69,7 +116,9 @@
       background:#fff;
       font-weight:950;
       cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
     }
+    .pill:hover{ transform: translateY(-1px); box-shadow: 0 10px 18px rgba(15,23,42,.07); }
     .pill.active{background:#0f172a;color:#fff;border-color:#0f172a}
     .nav{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 12px}
 
@@ -79,6 +128,7 @@
       border-radius:var(--radius);
       box-shadow:var(--shadow);
       overflow:hidden;
+      backdrop-filter: blur(4px);
     }
     .cardHead{padding:14px 14px 10px 14px;border-bottom:1px solid var(--border);}
     .cardTitle{margin:0;font-size:16px}
@@ -90,36 +140,56 @@
     .progress{height:10px;background:#eef2ff;border-radius:999px;overflow:hidden;margin-top:10px;border:1px solid #e5e7eb;}
     .bar{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#10b981)}
 
+    /* -------- Toy-like event cards -------- */
     .event{
       display:flex; gap:10px; align-items:center;
       border:1px solid var(--border);
       background:#fff;
-      border-radius:16px;
-      padding:10px;
-      box-shadow:0 6px 16px rgba(15,23,42,.06);
+      border-radius:20px;
+      padding:12px 12px;
       cursor:grab;
       user-select:none;
+
+      position:relative;
+      box-shadow: 0 8px 0 #e5e7eb;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      will-change: transform;
     }
-    .event:active{cursor:grabbing}
-    .event.small{padding:8px;border-radius:14px;box-shadow:none}
+    .event:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 10px 0 #e5e7eb, 0 18px 26px rgba(15,23,42,.09);
+    }
+    .event:active{cursor:grabbing; transform: scale(1.04); }
+    .event.small{
+      padding:10px 10px;
+      border-radius:18px;
+      box-shadow: 0 6px 0 #e5e7eb;
+    }
+
     .icon{font-size:22px; width:26px; text-align:center}
     .etitle{font-weight:950;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .ehint{font-size:11px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
+    /* -------- Timeline container -------- */
     .timelineWrap{
       border:1px solid var(--border);
       border-radius:16px;
-      background:#f8fafc;
+      background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(240,249,255,.85));
       padding:12px;
+      box-shadow: 0 14px 34px rgba(15,23,42,.08);
     }
     .timelineInner{position:relative;padding:10px 8px 6px 8px;}
+
+    /* Glowing “time road” */
     .axis{
       position:absolute;
       left:10px; right:10px;
       top:74px;
-      height:6px;
+      height:8px;
       border-radius:999px;
-      background:linear-gradient(90deg, var(--axis), #e2e8f0);
+      background: linear-gradient(90deg, var(--road1), var(--road2), var(--road3), var(--road4));
+      box-shadow: var(--glow);
+      opacity:.95;
     }
     .markers{position:relative;display:flex;gap:10px;align-items:flex-start;}
     .marker{flex:1 1 0;min-width: 92px;max-width: 180px;}
@@ -127,19 +197,57 @@
       text-align:center;font-weight:950;font-size:12px;color:var(--text);
       margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     }
+
+    /* Glowy dots that pulse */
     .dot{
-      width:16px;height:16px;border-radius:999px;background:#fff;border:3px solid var(--accent);
-      margin:0 auto;position:relative;top:48px;z-index:2;
+      width:26px;height:26px;border-radius:999px;
+      background:#fff;
+      border:4px solid var(--accent);
+      margin:0 auto;
+      position:relative;top:44px;z-index:2;
+      box-shadow: 0 0 0 6px rgba(56,189,248,.12), 0 0 18px rgba(56,189,248,.45);
+      animation: pulse 1.8s ease-in-out infinite;
     }
+    @keyframes pulse{
+      0%,100%{ transform: scale(1); box-shadow: 0 0 0 6px rgba(56,189,248,.12), 0 0 18px rgba(56,189,248,.45); }
+      50%{ transform: scale(1.06); box-shadow: 0 0 0 10px rgba(56,189,248,.10), 0 0 24px rgba(56,189,248,.55); }
+    }
+
     .dropZone{
-      margin-top:56px;background:#fff;border:2px dashed #dbeafe;border-radius:14px;
-      padding:8px 8px;text-align:center;font-size:11px;color:var(--muted);min-height:40px;
+      margin-top:56px;
+      background:#fff;
+      border:2px dashed #93c5fd;
+      border-radius:16px;
+      padding:10px 8px;
+      text-align:center;
+      font-size:11px;
+      color:var(--muted);
+      min-height:44px;
+      position:relative;
+      overflow:hidden;
+      transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
     }
-    .dropZone.hover{border-color: var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.18);}
+    .dropZone::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: radial-gradient(circle at 20% 20%, rgba(56,189,248,.12), transparent 55%),
+                  radial-gradient(circle at 80% 80%, rgba(16,185,129,.10), transparent 55%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .dropZone > *{ position:relative; z-index:1; }
+    .dropZone.hover{
+      border-color: var(--accent);
+      box-shadow:0 0 0 4px rgba(56,189,248,.20);
+      transform: translateY(-1px);
+    }
+
     .slotCard{margin-top:8px;display:flex;flex-direction:column;gap:8px;}
 
     .pool{
-      border:2px dashed #dbeafe;border-radius:16px;background:#f8fafc;padding:10px;min-height: 120px;
+      border:2px dashed #93c5fd;border-radius:16px;background:rgba(248,250,252,.9);padding:10px;min-height: 120px;
+      box-shadow: 0 14px 30px rgba(15,23,42,.06);
     }
     .poolGrid{
       display:grid;grid-template-columns: repeat(4, minmax(0,1fr));gap:10px;
@@ -173,6 +281,7 @@
       padding:10px 12px;border-radius:14px;box-shadow:var(--shadow);
       font-size:13px;opacity:0; transform:translateY(10px);
       transition:.22s ease;pointer-events:none;
+      z-index:50;
     }
     .toast.show{opacity:1; transform:translateY(0)}
 
@@ -205,19 +314,55 @@
     .musicLabel{font-size:12px;color:var(--muted);font-weight:900}
     .vol{width:120px}
     .timerLine{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+
+    /* --- playful feedback animations --- */
+    @keyframes pop {
+      0% { transform: translate(-50%,-50%) scale(0.2); opacity: 0; }
+      50% { transform: translate(-50%,-50%) scale(1.25); opacity: 1; }
+      100% { transform: translate(-50%,-50%) scale(1); opacity: 0; }
+    }
+    .popFx{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform: translate(-50%,-50%);
+      font-size: 2.6rem;
+      pointer-events:none;
+      animation: pop .65s ease forwards;
+      filter: drop-shadow(0 10px 14px rgba(15,23,42,.18));
+      z-index:5;
+    }
+
+    @keyframes correctFlash{
+      0%{ box-shadow: 0 0 0 rgba(16,185,129,0); }
+      50%{ box-shadow: 0 0 0 6px rgba(16,185,129,.18), 0 0 22px rgba(16,185,129,.35); }
+      100%{ box-shadow: 0 0 0 rgba(16,185,129,0); }
+    }
+    .correctFlash{ animation: correctFlash .75s ease; }
+
+    @keyframes wrongShake{
+      0%{ transform: translateX(0); }
+      25%{ transform: translateX(-6px); }
+      50%{ transform: translateX(6px); }
+      75%{ transform: translateX(-4px); }
+      100%{ transform: translateX(0); }
+    }
+    .wrongShake{ animation: wrongShake .45s ease; }
   </style>
 </head>
 
 <body>
+  <canvas id="bg-canvas"></canvas>
+
   <div class="wrap">
     <header>
       <div>
         <div class="title">
-          <div class="spark">✨</div>
+          <div class="spark">🌍✨</div>
           <h1>Tech Timeline</h1>
         </div>
         <div class="sub">
-          Two packages: <b>Communication (decades)</b> and <b>Gaming &amp; creativity (years)</b>. Same 8 cards per package; only the pile order is shuffled.
+          🕰️ Time-travel game! Two packages: <b>Communication (decades)</b> and <b>Gaming &amp; creativity (years)</b>. Same 8 cards per package; only the pile order is shuffled.
         </div>
 
         <div class="badges">
@@ -489,7 +634,10 @@
     musicGain: null,
     musicCtx: null,
     musicStep: 0,
-    musicLoopTimer: null
+    musicLoopTimer: null,
+
+    // background
+    bg: { canvas:null, ctx:null, dpr:1, dots:[], raf:null }
   };
 
   const $ = (id) => document.getElementById(id);
@@ -529,6 +677,97 @@
     '"':"&quot;",
     "'":"&#39;"
   }[c]));
+
+  /* -------------------- Playful background (canvas + floaties) -------------------- */
+  function initBackground(){
+    const canvas = document.getElementById("bg-canvas");
+    if(!canvas) return;
+    const ctx = canvas.getContext("2d");
+    state.bg.canvas = canvas;
+    state.bg.ctx = ctx;
+
+    const resize = () => {
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      state.bg.dpr = dpr;
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const makeDots = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const colors = ["#7dd3fc","#a7f3d0","#fde68a","#c4b5fd"];
+      state.bg.dots = Array.from({length: 90}, () => ({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        r: Math.random()*2.4 + 0.9,
+        dx: (Math.random()-0.5)*0.35,
+        dy: (Math.random()-0.5)*0.35,
+        c: colors[Math.floor(Math.random()*colors.length)]
+      }));
+    };
+    makeDots();
+
+    const draw = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      const g = ctx.createLinearGradient(0,0,0,h);
+      g.addColorStop(0,"rgba(240,249,255,1)");
+      g.addColorStop(0.55,"rgba(255,255,255,1)");
+      g.addColorStop(1,"rgba(236,253,245,1)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0,0,w,h);
+
+      state.bg.dots.forEach(d => {
+        d.x += d.dx;
+        d.y += d.dy;
+        if(d.x < -10) d.x = w+10;
+        if(d.x > w+10) d.x = -10;
+        if(d.y < -10) d.y = h+10;
+        if(d.y > h+10) d.y = -10;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
+        ctx.fillStyle = d.c;
+        ctx.globalAlpha = 0.30;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+
+      state.bg.raf = requestAnimationFrame(draw);
+    };
+    draw();
+
+    // floating emojis
+    const emojis = ["🌟","🍀","🌍","💡","✨","🛰️","🌱"];
+    const count = 12;
+    for(let i=0;i<count;i++){
+      const el = document.createElement("div");
+      el.className = "floaty";
+      el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.left = (Math.random()*100) + "vw";
+      el.style.fontSize = (18 + Math.random()*22) + "px";
+      el.style.animationDuration = (10 + Math.random()*18) + "s";
+      el.style.animationDelay = (-Math.random()*18) + "s";
+      document.body.appendChild(el);
+    }
+  }
+
+  /* -------------------- Pop feedback helper -------------------- */
+  function popOn(el, emoji){
+    if(!el) return;
+    const fx = document.createElement("div");
+    fx.className = "popFx";
+    fx.textContent = emoji || "✨";
+    el.appendChild(fx);
+    setTimeout(() => fx.remove(), 750);
+  }
 
   function currentPack(){
     const key = state.queue[state.queueIndex] || "communication";
@@ -691,6 +930,10 @@
         if(!id) return;
 
         placeCardIntoSlot(id, slot);
+
+        // playful “placed!” feedback (does NOT reveal correct/incorrect)
+        popOn(dropZone, "✨");
+
         renderPool();
         renderTimeline();
       });
@@ -745,6 +988,24 @@
     return { correct, total, percent: Math.round((correct/Math.max(1,total))*100) };
   }
 
+  function animateFinishEffects(){
+    const cards = document.querySelectorAll(".slotCard .event.small");
+    cards.forEach(card => {
+      if(card.classList.contains("ok")){
+        card.classList.add("correctFlash");
+        popOn(card, "✅");
+      } else if(card.classList.contains("bad")){
+        card.classList.add("wrongShake");
+        popOn(card, "❌");
+      }
+    });
+
+    const s = scoreNow();
+    if(s.correct === s.total){
+      showToast("Perfect! 🥳✨");
+    }
+  }
+
   function finish(){
     state.finished = true;
     stopElapsed();
@@ -752,6 +1013,8 @@
     const s = scoreNow();
     $("resultLine").textContent = `Correct: ${s.correct}/${s.total} (${s.percent}%) • Time used: ${formatTime(state.elapsedSeconds)}`;
     $("resultBox").style.display = "";
+
+    setTimeout(animateFinishEffects, 60);
   }
 
   // -------------------- SCORES --------------------
@@ -973,10 +1236,9 @@
     if(!state.musicCtx) { showToast("Music not supported here"); return; }
     if(state.musicCtx.state === "suspended"){ state.musicCtx.resume(); }
 
-    // ✅ New: calm pentatonic loop (less “beepy”)
-    // C major pentatonic: C D E G A (plus higher C)
+    // calm pentatonic loop
     const melody = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66];
-    const bass   = [130.81, 146.83, 164.81, 196.00]; // lower C D E G
+    const bass   = [130.81, 146.83, 164.81, 196.00];
 
     state.musicStep = 0;
     if(state.musicLoopTimer) clearInterval(state.musicLoopTimer);
@@ -985,17 +1247,15 @@
       const i = state.musicStep;
       const f = melody[i % melody.length];
 
-      // melody (soft sine)
       playTone(f, 220, "sine", 0.20);
 
-      // gentle bass pulse every 4 steps (triangle)
       if(i % 4 === 0){
         const b = bass[(i/4) % bass.length];
         playTone(b, 320, "triangle", 0.12);
       }
 
       state.musicStep++;
-    }, 260); // slower than before
+    }, 260);
   }
 
   function stopMusicLoop(){
@@ -1014,7 +1274,6 @@
     ensureMusic();
     const vol = Math.max(0, Math.min(100, v));
     if(state.musicGain){
-      // safe range: 0..0.06
       state.musicGain.gain.value = (vol/100) * 0.06;
     }
   }
@@ -1054,6 +1313,8 @@
     delete state.placements[id];
     if(!state.pool.includes(id)) state.pool.push(id);
 
+    popOn($("pool"), "↩️");
+
     renderPool();
     renderTimeline();
   });
@@ -1065,7 +1326,7 @@
     if(state.started) return;
     state.started = true;
     startElapsed();
-    showToast("Start!");
+    showToast("Go! 🚀");
     updateProgress();
   });
 
@@ -1142,6 +1403,7 @@
   loadFuture();
 
   // init UI
+  initBackground();
   setView("spill");
   setBoardTab("communication");
   syncPackButtons();
